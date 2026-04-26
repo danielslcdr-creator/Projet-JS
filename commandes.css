@@ -1,0 +1,158 @@
+@import './variables.css';
+
+/* =================== Body =================== */
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-bg);
+    color: var(--color-font);
+}
+
+/* =================== Header / Nav =================== */
+
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    background-position-x: 15%;
+    background-size: cover;
+}
+/* malgré le meyer reset css, je ne sais pourquoi cela n'a pas fonctionner je le fais donc manuellement*/
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+nav {
+    margin-top: var(--spacing-md);
+    background-color: var(--color-white);
+    width: 70%;
+}
+
+nav ul {
+    height: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+nav ul:hover {
+    transform: scale(1.2);
+}
+
+.actif {
+    border: solid 2px black;
+}
+
+/* =================== Module commandes =================== */
+
+h1 {
+    text-align: center;
+    margin: var(--spacing-sm) 0;
+}
+
+.orders-container {
+    width: 80%;
+    margin: 0 auto;
+    border: dashed gray 1px;
+    box-shadow: -2px 0px 5px 0px rgba(0, 0, 0, 0.23);
+}
+
+/* compteur */
+.orders-container h2 {
+    text-align: center;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    box-shadow: 0px 6px 5px 0px rgba(0, 0, 0, 0.23);
+}
+
+/* ligne de commande */
+.orders-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    height: 50px;
+    border-top: solid gray 1px;
+}
+
+/* bouton supprimer */
+.orders-list li button {
+    border-radius: 100px;
+    height: 20px;
+    width: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    color: var(--color-white);
+    background-color: #cecece;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.orders-list li button:hover {
+    background-color: #e74c3c;
+}
+
+/* formulaire input + submit en bas */
+.orders-form {
+    display: flex;
+    gap: 5px;
+    padding-bottom: 5px;
+    height: 50px;
+}
+
+.orders-form input {
+    flex: 4;
+    margin-left: 5px;
+    border-radius: 5px;
+    border: solid gray 1px;
+    background-color: var(--color-white);
+    font-size: 16px;
+    font-family: var(--font-main);
+    padding: 0 10px;
+}
+
+.orders-form button {
+    flex: 1.5;
+    margin-right: 5px;
+    border-radius: 5px;
+    border: solid gray 1px;
+    background-color: var(--color-white);
+    font-family: var(--font-main);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.orders-form button:hover {
+    background-color: #a8d5a2;
+}
+
+/* =================== Media Query Desktop =================== */
+
+@media (min-width: 1024px) {
+
+    nav {
+        background-color: transparent;
+        width: 95%;
+        display: flex;
+        justify-content: flex-end;
+        margin-right: var(--spacing-md);
+    }
+
+    nav ul {
+        padding: 0 25px;
+    }
+
+    .orders-container {
+        width: 60%;
+    }
+}

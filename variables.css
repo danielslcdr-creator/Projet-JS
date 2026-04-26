@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap');
+
+:root {
+    --color-main: #f9bb00;
+    --color-font: #3c3c3c;
+    --color-white: #ffffff;
+    --color-bg: #f1f4f5;
+    --color-border: #cccccc;
+
+    --font-main: "Merriweather", serif;
+
+    --spacing-sm: 20px;
+    --spacing-md: 40px;
+    --spacing-lg: 60px;
+
+    /*pas reussi a le faire fonctionner*/
+    --breakpoint-desktop: 1024px;
+}

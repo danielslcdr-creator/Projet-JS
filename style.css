@@ -1,0 +1,322 @@
+@import './variables.css';
+
+/* =================== Body =================== */
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-font);
+    font-family: var(--font-main);
+}
+
+/* =================== Header / Hero =================== */
+
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    height: 100vh;
+    background-image: url(./assets/img/hero.png);
+    background-size: cover;
+}
+
+/* overlay blanc leger sur le hero pour le mobile first */
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+/* contenue s'affichant par dessus l'overlay afin meilleure lisibilité */
+header > * {
+    position: relative;
+    z-index: 1;
+}
+
+header p {
+    margin-top: 50%;
+    font-size: 25px;
+    width: 250px;
+}
+
+/* =================== Nav =================== */
+/* malgré le meyer reset css, je ne sais pourquoi cela n'a pas fonctionner je le fais donc manuellement*/
+a {
+    color: inherit;
+    text-decoration: none;
+}
+nav {
+    margin-top: var(--spacing-md);
+    background-color: var(--color-white);
+    width: 70%;
+}
+
+nav ul {
+    height: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+/* petit hover et actif quand page ouverte*/
+nav ul:hover {
+    transform: scale(1.2);
+}
+
+.actif {
+    border: solid 2px black;
+}
+
+/* =================== Avantages =================== */
+
+.avantages {
+    background-color: var(--color-main);
+    padding: 50px 0 70px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+}
+
+.avantage {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    gap: 17px;
+    margin: 0 var(--spacing-sm);
+}
+
+.avantage img {
+    height: 50px;
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+.avantage img:hover {
+    transform: scale(1.2);
+}
+
+.avantage h2 {
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.avantage p {
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1.6;
+}
+
+/* =================== A propos =================== */
+
+.apropos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.apropos h2 {
+    margin-top: var(--spacing-md);
+    font-size: 25px;
+}
+
+.apropos-gauche {
+    display: flex;
+    flex-direction: column;
+}
+
+.apropos p {
+    margin-top: var(--spacing-md);
+    width: 90%;
+}
+
+.apropos-gauche img {
+    margin-top: var(--spacing-sm);
+    height: 80px;
+    align-self: flex-end;
+    margin-right: 30px;
+    margin-bottom: var(--spacing-md);
+}
+
+.apropos-droite {
+    display: none;
+}
+
+/* =================== Footer / Contact =================== */
+
+footer {
+    padding: 30px 0 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-image: url(./assets/img/contact-bg.png);
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+}
+
+.footer-inner {
+    width: 100%;
+}
+
+footer h2 {
+    margin-bottom: 30px;
+    font-size: 25px;
+}
+
+.contact-colonnes {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+}
+
+.contact-colonnes h3 {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.contact-colonnes p {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =================== Bouton scroll to top =================== */
+
+.btn-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    height: 50px;
+    width: 50px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: none;
+    cursor: pointer;
+    display: none;
+}
+
+.btn-top.visible {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-top img {
+    height: 18px;
+}
+
+/* =================== Media Query Desktop =================== */
+
+@media (min-width: 1024px) {
+
+    header {
+        align-items: flex-end;
+    }
+
+    header::before {
+        background-color: rgba(255, 255, 255, 0);
+    }
+
+    /* nav  */
+    nav {
+        background-color: transparent;
+        width: 95%;
+        display: flex;
+        justify-content: flex-end;
+        margin-right: var(--spacing-md);
+    }
+
+    nav ul {
+        padding: 0 25px;
+    }
+
+    header p {
+        margin-top: 20%;
+        margin-right: 100px;
+        font-size: 40px;
+        width: 500px;
+    }
+
+    /* avantages  */
+    .avantages {
+        flex-direction: row;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .avantage p {
+        width: 300px;
+    }
+
+    /* a propos */
+    .apropos {
+        flex-direction: row;
+        text-align: left;
+        height: 800px;
+    }
+
+    .apropos-gauche {
+        align-items: center;
+        flex: 1;
+    }
+
+    .apropos h2 {
+        margin-top: 150px;
+        font-size: 35px;
+    }
+
+    .apropos p {
+        width: 45%;
+        font-size: 20px;
+        line-height: 40px;
+    }
+
+    .apropos-gauche img {
+        margin-top: var(--spacing-md);
+        height: 130px;
+        margin-right: 250px;
+    }
+
+    /* enfant droite  image beans sur desktop */
+    .apropos-droite {
+        display: block;
+        flex: 1;
+        min-height: 800px;
+        background-image: url(./assets/img/beans.png);
+        background-size: cover;
+        background-position: center;
+    }
+
+    .footer-inner {
+        display: flex;
+    }
+
+    .footer-inner > div {
+        flex: 1;
+    }
+
+    footer h2 {
+        font-size: 35px;
+    }
+
+    .contact-colonnes {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: var(--spacing-lg);
+    }
+
+    .contact-colonnes > div:last-child {
+        text-align: right;
+    }
+}
